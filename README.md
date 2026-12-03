@@ -22,11 +22,29 @@
 1. **화면 녹화 권한:** 시스템 설정 › 개인정보 보호 및 보안 › 화면 및 시스템 오디오 녹음 › 베일 켜기 → 앱 재실행
 2. **언어 팩:** 메뉴바 › 언어 팩 관리에서 번역할 언어(예: 영어) 받기
 
+## 요구 사항
+
+- **macOS 26.4 이상** (빠른 번역 모델 등 macOS 26.4의 번역 기능을 써요)
+- Apple Silicon·Intel 맥 모두 지원
+
+## 설치
+
+1. [Releases](https://github.com/sonbumsu/Veil/releases/latest)에서 `Veil-x.x.x.zip`을 내려받아 압축을 풀어요.
+2. `Veil.app`을 **응용 프로그램** 폴더로 옮기고 열어요.
+3. **"Apple이 확인할 수 없습니다"** 경고가 뜨면: 경고 창을 닫고 **시스템 설정 → 개인정보 보호 및 보안** 아래쪽의 *"Veil이(가) 차단되었습니다"* 옆 **그래도 열기**를 눌러요.
+   (안 되면 터미널에서 `xattr -dr com.apple.quarantine /Applications/Veil.app` 실행 후 다시 열기)
+
+> Apple 개발자 인증을 받지 않은 무료 앱이라 처음 한 번은 직접 허용해야 해요. 새 버전으로 바꾸면 **화면 녹화** 권한을 다시 켜야 할 수 있어요.
+
 ## 빌드
 
 ```bash
 ./build.sh --run   # ~/Applications/Veil.app 으로 빌드·설치 후 실행
+./build.sh test    # 자체 테스트
+./build.sh release # 배포용 zip (dist/Veil-<버전>.zip)
 ```
+
+빌드에는 Command Line Tools의 **macOS 26 SDK**가 필요해요 (27 SDK의 SwiftUI는 Xcode 전용 매크로가 필요해서요).
 
 Xcode 없이 Command Line Tools의 `swiftc`로 직접 빌드해요.
 로그인 키체인의 개인 인증서 **"ScreenTranslator Local Signing"**으로 서명해서, 다시 빌드해도 화면 녹화 권한이 유지돼요.
