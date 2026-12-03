@@ -1,6 +1,7 @@
 #!/bin/bash
 # 빌드해서 ~/Applications/Veil.app (베일) 으로 설치합니다.
 # 사용법: ./build.sh        (빌드만)
+#         ./build.sh test   (자체 테스트)
 #         ./build.sh --run  (빌드 후 실행)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -17,6 +18,24 @@ mkdir -p "$BUILD_DIR"
 # iCloud가 빌드 도중 소스 파일을 건드리면 swiftc가 실패해서, 복사본으로 빌드해요.
 rm -rf "$BUILD_DIR/src"
 cp -R Sources/ScreenTranslator "$BUILD_DIR/src"
+
+# ./build.sh test : 자체 테스트만 실행 (앱은 건드리지 않아요)
+if [[ "${1:-}" == "test" ]]; then
+    mkdir -p "$BUILD_DIR/tests" && cp Tests/main.swift "$BUILD_DIR/tests/main.swift"
+    SOURCES=()
+    for f in "$BUILD_DIR"/src/*.swift; do
+        [[ "$(basename "$f")" == "App.swift" ]] || SOURCES+=("$f")   # @main 진입점 제외
+    done
+    xcrun swiftc -O \
+        -sdk "$SDK" \
+        -target arm64-apple-macos26.4 \
+        -swift-version 6 \
+        -module-name "${APP_NAME}Tests" \
+        "${SOURCES[@]}" "$BUILD_DIR/tests/main.swift" \
+        -o "$BUILD_DIR/selftest"
+    exec "$BUILD_DIR/selftest"
+fi
+
 xcrun swiftc -O \
     -sdk "$SDK" \
     -target arm64-apple-macos26.4 \
