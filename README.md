@@ -98,6 +98,18 @@ SCStream ─▶ Vision ─▶ 문단 묶기 ─▶ 캐시에 있음? ─예─�
 | `TranslationController.swift` | 실시간 모드 켜고 끄기 |
 | `Overlay.swift` | 클릭이 통과되는 투명 창, 번역 블록 레이어 표시, 상태 배지 |
 | `LanguageSetupView.swift` | 언어 팩 다운로드 화면 |
+| `Updates.swift` | 새 버전 확인·익명 사용 통계 ([등대](https://github.com/sonbumsu/Deungdae) 연동) |
+| `Vendor/LighthouseSDK/` | 등대 SDK 복사본 (`Tools/update-lighthouse.sh`로 갱신, 직접 고치지 않음) |
+
+## 새 버전 알림과 익명 사용 통계
+
+베일은 직접 운영하는 서버([등대](https://github.com/sonbumsu/Deungdae))로 아래 정보만 보내요.
+
+- 새 버전 확인: 지금 버전, 칩 종류 (실행할 때와 메뉴의 **업데이트 확인…**)
+- 익명 사용 통계: 앱을 처음 켤 때 만드는 무작위 설치 ID, 앱·macOS 버전, 칩 종류, 실행 시각, 크래시 정보(macOS가 모아 주는 MetricKit 진단)
+
+**화면 내용, 인식한 글, 번역 결과는 보내지 않아요.** 이름·이메일·IP 기반 위치·입력 내용도 보내지 않아요.
+메뉴의 **익명 사용 통계 보내기**를 끄면 더 보내지 않고, 보내지 못하고 쌓여 있던 기록과 설치 ID도 지워요.
 
 ## 다음에 해볼 것
 

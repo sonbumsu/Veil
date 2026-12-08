@@ -27,6 +27,8 @@ mkdir -p "$BUILD_DIR"
 # iCloud가 빌드 도중 소스 파일을 건드리면 swiftc가 실패해서, 복사본으로 빌드해요.
 rm -rf "$BUILD_DIR/src"
 cp -R Sources/ScreenTranslator "$BUILD_DIR/src"
+# 등대 SDK (Tools/update-lighthouse.sh 로 복사한 것). 앱과 같은 모듈로 컴파일해요.
+cp Vendor/LighthouseSDK/*.swift "$BUILD_DIR/src/"
 
 # ./build.sh test : 자체 테스트만 실행 (앱은 건드리지 않아요)
 if [[ "${1:-}" == "test" ]]; then
